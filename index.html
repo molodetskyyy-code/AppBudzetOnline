@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="Budżet osobisty z kopertami, podkopertami i raportem PDF.">
+  <title>Mój Budżet</title>
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="assets/icons.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="model.js"></script>
+  <script defer src="assets/pdf-font.js"></script>
+  <script defer src="pdf.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Przejdź do treści</a>
+  <aside class="sidebar">
+    <a class="brand" href="#pulpit">
+      <img src="assets/icon-192.png" alt="" width="42" height="42">
+      <span>Mój<span class="brand-space"> </span>Budżet</span>
+    </a>
+    <nav id="nav" aria-label="Nawigacja główna">
+      <a href="#pulpit"><span class="icon i-layout-dashboard" aria-hidden="true"></span><span>Pulpit</span></a>
+      <a href="#koperty"><span class="icon i-layers" aria-hidden="true"></span><span>Koperty</span></a>
+      <a href="#operacje"><span class="icon i-list" aria-hidden="true"></span><span>Operacje</span></a>
+      <a href="#ustawienia"><span class="icon i-settings" aria-hidden="true"></span><span>Ustawienia</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      <span class="icon i-shield-check" aria-hidden="true"></span>
+      <span>Dane zapisują się<br>na tym urządzeniu</span>
+    </div>
+  </aside>
+  <div class="mobile-brand">
+    <a class="brand" href="#pulpit">
+      <img src="assets/icon-192.png" alt="" width="35" height="35">
+      <span>Mój Budżet</span>
+    </a>
+  </div>
+  <main id="content" class="main" tabindex="-1">
+    <div id="storage-warning" class="warning" role="alert" hidden></div>
+    <div id="view"></div>
+    <noscript>Włącz JavaScript w przeglądarce, aby korzystać z budżetu.</noscript>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-body"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <input id="import-file" type="file" accept=".json,application/json" hidden>
+</body>
+</html>
