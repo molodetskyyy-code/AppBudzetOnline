@@ -152,14 +152,15 @@
         text(month, margin, y, 13, colors.muted);
         y += 14;
         rect(margin, y, width - 2 * margin, 83, colors.dark);
-        text('Bilans', margin + 16, y + 24, 11, colors.accent);
-        text(money(stats.overall.balance), margin + 16, y + 58, 24, colors.white);
+        text('Bilans kopert', margin + 16, y + 24, 11, colors.accent);
+        text(money(stats.overall.envelopeBalance), margin + 16, y + 58, 24, colors.white);
         text('Wpływy', 287, y + 25, 10, colors.accent);
         text(money(stats.overall.income), 287, y + 51, 15, colors.white);
         text('Wydatki', 425, y + 25, 10, colors.accent);
         text(money(stats.overall.spent), 425, y + 51, 15, colors.white);
         y += 99;
-        text('Środki w kopertach: ' + money(stats.overall.allocated), margin, y, 10, colors.muted);
+        text('Pula kopert: ' + money(stats.overall.allocated), margin, y, 10, colors.muted);
+        rightText('Wpływy minus wydatki: ' + money(stats.overall.balance), width - margin, y, 10, colors.muted);
         y += 21;
       }
     }

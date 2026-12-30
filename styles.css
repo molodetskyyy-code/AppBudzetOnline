@@ -510,6 +510,16 @@ input[type="date"] { display: block; }
   .log-amount { font-size: .76rem; max-width: 112px; }
   dialog { margin: auto auto 0; width: 100%; max-height: min(96dvh, 680px); border-radius: 21px 21px 0 0; border-bottom: 0; }
   .dialog-body { padding: 17px 15px calc(17px + env(safe-area-inset-bottom)); }
+  .operation-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 8.5rem); }
+  .operation-fields input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin: 0;
+    padding-inline: 8px;
+  }
+  .operation-fields input[type="date"]::-webkit-date-and-time-value { text-align: left; }
   .toast { bottom: calc(68px + env(safe-area-inset-bottom)); right: 12px; }
 }
 @media (max-width: 345px) {

@@ -1,13 +1,13 @@
 'use strict';
 
 const cachePrefix = 'moj-budzet-shell:' + self.registration.scope;
-const cacheName = cachePrefix + ':v1';
+const cacheName = cachePrefix + ':v2';
 const shell = [
   './index.html',
-  './styles.css',
-  './model.js',
-  './app.js',
-  './pdf.js',
+  './styles.css?v=2',
+  './model.js?v=2',
+  './app.js?v=2',
+  './pdf.js?v=2',
   './manifest.webmanifest',
   './assets/icon-180.png',
   './assets/icon-192.png',
@@ -17,7 +17,11 @@ const shell = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell)));
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll(shell.map(asset => new Request(asset, { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {

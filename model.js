@@ -127,7 +127,7 @@
   function summary(state) {
     const tree = graph(state.envelopes);
     const totals = new Map();
-    const overall = { budget: 0, income: 0, spent: 0, balance: 0, allocated: 0 };
+    const overall = { budget: 0, income: 0, spent: 0, balance: 0, allocated: 0, envelopeBalance: 0 };
     let unassignedSpent = 0;
 
     for (const envelope of state.envelopes) {
@@ -163,6 +163,7 @@
       const parent = totals.get(envelope.parentId);
       if (!parent) {
         overall.allocated += total.available;
+        overall.envelopeBalance += total.remaining;
         continue;
       }
       for (const field of ['budget', 'income', 'spent', 'moved']) parent[field] += total[field];

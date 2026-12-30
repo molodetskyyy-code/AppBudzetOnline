@@ -162,13 +162,13 @@
 
   function dashboard() {
     const { overall } = stats;
-    const net = money(overall.balance).replace(/\s*zł$/, '');
+    const envelopeBalance = money(overall.envelopeBalance).replace(/\s*zł$/, '');
     const overviewCards = stats.roots.slice(0, 4);
     return pageHeader('Twój budżet', {
       actions: button('Raport PDF', 'pdf', 'file-down') + button('Dodaj operację', 'new-operation', 'plus', 'primary'),
     }) + '<section class="hero-grid" aria-label="Bilans budżetu"><div class="hero"><span class="hero-label">'
-      + icon('wallet') + ' Bilans budżetu</span><strong class="hero-value">' + html(net)
-      + '<small> zł</small></strong><div class="hero-footer"><span>Wpływy pomniejszone o wydatki</span><strong>Pula kopert: '
+      + icon('wallet') + ' Bilans budżetu</span><strong class="hero-value">' + html(envelopeBalance)
+      + '<small> zł</small></strong><div class="hero-footer"><span>Suma sald kopert</span><strong>Pula kopert: '
       + coin(overall.allocated) + '</strong></div></div><div class="metric-stack">'
       + metric('Wpływy', overall.income, 'arrow-down-left', 'income')
       + metric('Wydatki', overall.spent, 'arrow-up-right', 'expense')
@@ -375,7 +375,7 @@
     };
     const form = modal(existing ? 'Edytuj operację' : 'Nowa operacja',
       '<label>Typ<select name="kind">' + Object.entries(kinds).map(([key, title]) => option(key, title, initial.kind)).join('')
-      + '</select></label><div class="form-grid"><label>Kwota (zł)<input required inputmode="decimal" name="amount" placeholder="0,00" value="'
+      + '</select></label><div class="form-grid operation-fields"><label>Kwota (zł)<input required inputmode="decimal" name="amount" placeholder="0,00" value="'
       + formattedAmount(initial.amount) + '"></label><label>Dzień<input type="date" name="date" required value="'
       + html(initial.date) + '"></label></div><label><span id="from-label">Koperta</span><select name="envelope">'
       + envelopeOptions(initial.envelopeId, 'Poza kopertami') + '</select></label>'
