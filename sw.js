@@ -1,12 +1,12 @@
 'use strict';
 
 const cachePrefix = 'moj-budzet-shell:' + self.registration.scope;
-const cacheName = cachePrefix + ':v2';
+const cacheName = cachePrefix + ':v3';
 const shell = [
   './index.html',
   './styles.css?v=2',
-  './model.js?v=2',
-  './app.js?v=2',
+  './model.js?v=3',
+  './app.js?v=3',
   './pdf.js?v=2',
   './manifest.webmanifest',
   './assets/icon-180.png',

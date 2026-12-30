@@ -2,7 +2,7 @@
   'use strict';
 
   const {
-    storageKey, empty, normalize, summary, paths, orderedOperations, id, localDate,
+    storageKey, empty, normalize, removeEnvelope, summary, paths, orderedOperations, id, localDate,
     nextMonth, cents, tones, symbols, kinds, money, monthLabel, dayLabel,
   } = window.Budget;
   const view = document.querySelector('#view');
@@ -364,6 +364,33 @@
         if (existing) draft.envelopes[draft.envelopes.findIndex(entry => entry.id === existing.id)] = item;
         else draft.envelopes.push(item);
       }, 'Zapisano kopertę.');
+    }, {
+      leading: existing ? button('Usuń kopertę', 'delete-envelope', '', 'text push', existing.id) : '',
+    });
+  }
+
+  function confirmEnvelopeRemoval(envelopeId) {
+    const envelope = stats.entries.get(envelopeId);
+    if (!envelope) throw new Error('Nie znaleziono tej koperty.');
+
+    const details = ['Usuniesz kopertę „' + envelope.name + '”.'];
+    if (stats.children.get(envelopeId).length) {
+      details.push(envelope.parentId
+        ? 'Jej podkoperty przejdą poziom wyżej.'
+        : 'Jej podkoperty staną się kopertami głównymi.');
+    }
+    if (envelope.budget) details.push('Przypisana kwota zniknie z puli kopert.');
+    if (envelope.manualSpent) details.push('Ręcznie wpisana kwota wydatków zostanie usunięta.');
+    if (state.operations.some(row => row.kind !== 'transfer' && row.envelopeId === envelopeId)) {
+      details.push('Zapisane wpływy i wydatki trafią do „Poza kopertami”.');
+    }
+    if (state.operations.some(row => row.kind === 'transfer' && (row.envelopeId === envelopeId || row.toId === envelopeId))) {
+      details.push('Przesunięcia powiązane z tą kopertą zostaną cofnięte.');
+    }
+
+    confirm('Usunąć kopertę?', details.join(' '), 'Usuń kopertę', () => {
+      update(draft => removeEnvelope(draft, envelopeId), 'Usunięto kopertę.');
+      location.replace(envelope.parentId ? '#koperty/' + envelope.parentId : '#koperty');
     });
   }
 
@@ -451,6 +478,7 @@
     import: () => importFile.click(),
     'new-envelope': parent => editEnvelope(null, parent || null),
     'edit-envelope': value => editEnvelope(stats.entries.get(value)),
+    'delete-envelope': confirmEnvelopeRemoval,
     'new-operation': envelope => editOperation(null, envelope || null),
     'edit-operation': value => editOperation(state.operations.find(row => row.id === value)),
     'delete-operation': value => confirm('Usunąć operację?',

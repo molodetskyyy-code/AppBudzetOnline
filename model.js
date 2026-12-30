@@ -124,6 +124,22 @@
     return result;
   }
 
+  function removeEnvelope(state, envelopeId) {
+    const envelope = state.envelopes.find(item => item.id === envelopeId);
+    if (!envelope) throw new Error('Nie znaleziono tej koperty.');
+
+    state.envelopes = state.envelopes.filter(item => item.id !== envelopeId);
+    for (const item of state.envelopes) {
+      if (item.parentId === envelopeId) item.parentId = envelope.parentId;
+    }
+
+    state.operations = state.operations.filter(row =>
+      row.kind !== 'transfer' || (row.envelopeId !== envelopeId && row.toId !== envelopeId));
+    for (const row of state.operations) {
+      if (row.envelopeId === envelopeId) row.envelopeId = null;
+    }
+  }
+
   function summary(state) {
     const tree = graph(state.envelopes);
     const totals = new Map();
@@ -189,7 +205,7 @@
   }
 
   window.Budget = {
-    storageKey, empty, normalize, summary, paths, orderedOperations, id, localDate, nextMonth, cents,
+    storageKey, empty, normalize, removeEnvelope, summary, paths, orderedOperations, id, localDate, nextMonth, cents,
     tones, symbols, kinds, money: value => money.format(value / 100),
     monthLabel: value => calendarMonth.format(new Date(value + '-01T12:00:00')),
     dayLabel: value => day.format(new Date(value + 'T12:00:00')),
